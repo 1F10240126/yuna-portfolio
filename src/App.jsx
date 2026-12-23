@@ -20,7 +20,7 @@ const projects = [
       '音声URLから文字起こしを行い、LLMによる要約・分析・重要ポイントの抽出までを行うWebアプリケーション。',
     technologies: ['Python', 'Flask', 'Whisper', 'OpenAI API', 'FFmpeg'],
     role: '担当範囲：アプリ開発全般｜開発環境：Ubuntu',
-    detail: '音声認識から分析までをひとつのWebアプリケーションにまとめています。',
+    detail: '学内APIを使用しているため、公開不可。音声認識から分析までをひとつのWebアプリケーションにまとめています。ご了承ください。',
     visual: 'audio',
   },
   {
@@ -45,6 +45,8 @@ const projects = [
     role: 'AIハッカソン｜個人制作・制限時間3時間',
     detail: '短い制作時間の中で、犯人特定を軸にしたARG形式の企画・制作を行いました。',
     visual: 'arg',
+    url: 'https://ai-arg-app.onrender.com/',
+    launchLabel: 'OPEN GAME',
   },
   {
     number: '04',
@@ -192,10 +194,10 @@ function ProjectCard({ project }) {
           href={project.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={`${project.title}をUnity Playで開く（新しいタブ）`}
+          aria-label={`${project.title}を開く（新しいタブ）`}
         >
           <ProjectVisual type={project.visual} number={project.number} />
-          <span className="project-launch">PLAY GAME <ArrowIcon diagonal /></span>
+          <span className="project-launch">{project.launchLabel || 'PLAY GAME'} <ArrowIcon diagonal /></span>
         </a>
       ) : (
         <ProjectVisual type={project.visual} number={project.number} />
